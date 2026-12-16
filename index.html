@@ -1,46 +1,926 @@
+```html
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portofolio - Bahiatun Nuha Almaslum</title>
-<style>
-body{font-family:Arial,sans-serif;margin:0;background:#fdf2f8;color:#333;text-align:center}
-header{background:#ec4899;color:white;padding:60px 20px}
-header h1{margin:0;font-size:32px}
-header p{font-size:18px}
-section{padding:30px 20px;max-width:600px;margin:auto}
-.card{background:white;padding:20px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,0.1);margin:15px 0}
-a{color:#ec4899;text-decoration:none;font-weight:bold}
-footer{background:#333;color:white;padding:20px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahiatunuha Al Maslum — Guru & Content Creator Edukasi</title>
+  <meta name="description" content="Portofolio resmi Bahiatunuha Al Maslum — Pendidik (Guru), Kreator Konten Edukasi Bahasa Inggris (@flashenglish_icm), dan Tim Media." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4fa',
+              100: '#dce5f2',
+              200: '#b9cce6',
+              700: '#1e3a6e',
+              800: '#162b54',
+              900: '#0f1e3d',
+              950: '#091329',
+            },
+            amber: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            },
+            cream: '#faf9f6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #faf9f6;
+      color: #1e293b;
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Animasi muncul halus saat scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Transisi filter kartu pengalaman */
+    .exp-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .exp-card.hidden-card {
+      display: none;
+    }
+  </style>
 </head>
-<body>
-<header>
-<h1>Bahiatun Nuha Almaslum</h1>
-<p>Halo! Selamat datang di Portofolio saya</p>
-</header>
-<section>
-<div class="card">
-<h2>Tentang Saya</h2>
-<p>Halo, saya Bahiatun Nuha Almaslum. Ini adalah website portofolio saya untuk menampilkan karya dan pengalaman saya.</p>
-</div>
-<div class="card">
-<h2>Keahlian Saya</h2>
-<p>HTML • CSS • Desain • Kreativitas</p>
-</div>
-<div class="card">
-<h2>Proyek Saya</h2>
-<p>Proyek 1: Website Portofolio ini</p>
-<p>Proyek 2: Akan segera ditambahkan</p>
-</div>
-<div class="card">
-<h2>Hubungi Saya</h2>
-<p><a href="https://github.com/bahiatunuhaalmaslum">GitHub Saya</a></p>
-</div>
-</section>
-<footer>
-<p>© 2026 Bahiatun Nuha Almaslum</p>
-</footer>
+<body class="antialiased selection:bg-amber-200 selection:text-navy-900">
+
+  <!-- Toast Notification (Pengganti alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-2xl bg-navy-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-all duration-300 translate-y-20 opacity-0 pointer-events-none border border-navy-700">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i>
+    <span id="toast-msg">Berhasil disalin ke clipboard!</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand / Logo -->
+        <a href="#beranda" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center font-display font-extrabold text-lg shadow-sm group-hover:bg-navy-800 transition">
+            BA
+          </div>
+          <div>
+            <span class="font-display font-bold text-navy-900 text-base sm:text-lg block leading-tight">Bahiatunuha</span>
+            <span class="text-xs text-slate-500 font-medium block">Guru &amp; Content Creator</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#tentang" class="hover:text-navy-900 transition">Profil</a>
+          <a href="#pengalaman" class="hover:text-navy-900 transition">Pengalaman</a>
+          <a href="#karya" class="hover:text-navy-900 transition">Karya &amp; Konten</a>
+          <a href="#organisasi" class="hover:text-navy-900 transition">Organisasi</a>
+          <a href="#pendidikan" class="hover:text-navy-900 transition">Pendidikan</a>
+        </nav>
+
+        <!-- CTA & Mobile Toggle -->
+        <div class="flex items-center gap-2.5">
+          <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800 transition shadow-sm">
+            <span>Hubungi Saya</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-amber-400"></i>
+          </a>
+          <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-navy-900 hover:bg-slate-200/70 transition">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+      <a href="#tentang" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900">Profil Singkat</a>
+      <a href="#pengalaman" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900">Pengalaman Kerja</a>
+      <a href="#karya" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900">Karya &amp; Konten</a>
+      <a href="#organisasi" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900">Organisasi</a>
+      <a href="#pendidikan" class="mobile-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-navy-50 hover:text-navy-900">Pendidikan &amp; Keahlian</a>
+      <div class="pt-2">
+        <a href="#kontak" class="mobile-link flex items-center justify-center gap-2 w-full rounded-xl bg-navy-900 px-4 py-3 text-sm font-semibold text-white">
+          <span>Hubungi Saya</span>
+          <i data-lucide="send" class="w-4 h-4 text-amber-400"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <!-- Dekorasi latar lembut -->
+    <div class="absolute top-0 right-0 -z-10 w-80 h-80 sm:w-[32rem] sm:h-[32rem] bg-amber-100/60 rounded-full blur-3xl opacity-70 translate-x-1/3 -translate-y-1/4"></div>
+    <div class="absolute bottom-0 left-0 -z-10 w-72 h-72 sm:w-96 sm:h-96 bg-navy-100/70 rounded-full blur-3xl opacity-70 -translate-x-1/3 translate-y-1/4"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Kolom Teks -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 rounded-full bg-white border border-amber-200 px-3.5 py-1.5 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-semibold text-navy-900">Guru &amp; Content Creator Edukasi</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-navy-900 tracking-tight leading-[1.15]">
+            Bahiatunuha <span class="text-transparent bg-clip-text bg-gradient-to-r from-navy-800 via-navy-700 to-amber-600">Al Maslum</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Pendidik dan kreator konten yang komunikatif, ekspresif, dan cekatan dalam mengemas pembelajaran menjadi konten video singkat yang mudah dipahami serta menarik bagi pelajar maupun audiens media sosial.
+          </p>
+
+          <!-- Tombol Aksi Cepat -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="https://wa.me/6285706359275?text=Halo%20Kak%20Bahiatunuha,%20saya%20tertarik%20setelah%20melihat%20portofolio%20Anda." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-navy-900 px-6 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-navy-800 transition shadow-md hover:shadow-lg">
+              <i data-lucide="message-circle" class="w-5 h-5 text-amber-400"></i>
+              <span>Chat WhatsApp</span>
+            </a>
+
+            <a href="https://www.instagram.com/flashenglish_icm/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white border border-slate-200 px-6 py-3.5 text-sm sm:text-base font-semibold text-navy-900 hover:border-amber-400 hover:bg-amber-50/50 transition shadow-sm">
+              <i data-lucide="instagram" class="w-5 h-5 text-amber-600"></i>
+              <span>@flashenglish_icm</span>
+            </a>
+          </div>
+
+          <!-- Info Lokasi & Email Singkat -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm text-slate-500">
+            <span class="inline-flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-600"></i>
+              Lamongan, Jawa Timur
+            </span>
+            <button onclick="copyText('bahiatunuhaalmaslum@gmail.com', 'Alamat email berhasil disalin!')" class="inline-flex items-center gap-1.5 hover:text-navy-900 transition cursor-pointer">
+              <i data-lucide="mail" class="w-4 h-4 text-amber-600"></i>
+              <span>bahiatunuhaalmaslum@gmail.com</span>
+              <i data-lucide="copy" class="w-3.5 h-3.5 opacity-60"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kartu Sorotan Profil -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl bg-white p-6 sm:p-8 shadow-xl shadow-navy-900/5 border border-slate-200/80">
+            <!-- Badge atas -->
+            <div class="flex items-center justify-between border-b border-slate-100 pb-5 mb-6">
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-700 text-white flex items-center justify-center font-display font-bold text-xl shadow-inner">
+                  BA
+                </div>
+                <div>
+                  <h2 class="font-display font-bold text-navy-900 text-base sm:text-lg">Profil Ringkas</h2>
+                  <p class="text-xs sm:text-sm text-slate-500">Pendidikan &bull; Media &bull; Wirausaha</p>
+                </div>
+              </div>
+              <span class="rounded-xl bg-amber-100 text-amber-700 px-3 py-1 text-xs font-bold">Aktif</span>
+            </div>
+
+            <!-- 3 Pilar Utama -->
+            <div class="space-y-4">
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-navy-50/70 border border-navy-100">
+                <div class="p-2.5 rounded-xl bg-navy-900 text-amber-400 shrink-0">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-navy-900 text-sm">Pendidik &amp; Pembina Siswa</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Teacher ICM, Guru Agama MI Thoriqotul Hidayah, &amp; Alumni Kampus Mengajar 6.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+                <div class="p-2.5 rounded-xl bg-amber-500 text-navy-950 shrink-0">
+                  <i data-lucide="video" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-navy-900 text-sm">Content Creator &amp; Tim Media</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Kreator edukasi bahasa Inggris di <strong>@flashenglish_icm</strong>, Tim Media REMAS, &amp; Host Live.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <div class="p-2.5 rounded-xl bg-slate-800 text-white shrink-0">
+                  <i data-lucide="briefcase" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-navy-900 text-sm">Administrasi, Organisasi &amp; Usaha</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Admin SD Labuhan, Bendahara BEM U &amp; PMII, serta pemilik usaha skincare &amp; camilan.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Saya -->
+  <section id="tentang" class="py-14 sm:py-20 bg-white border-y border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="max-w-3xl mx-auto text-center space-y-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Tentang Saya</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">
+          Menjembatani Ruang Kelas dan Dunia Kreatif Digital
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Saya percaya proses belajar akan jauh lebih bermakna ketika disampaikan dengan hangat, ekspresif, dan relevan dengan keseharian. Berbekal pengalaman mengajar sejak 2020 hingga aktif memproduksi konten edukasi di media sosial, saya terbiasa menyusun materi pembelajaran, berbicara di depan kamera maupun audiens langsung, mengelola administrasi, serta bekerja sama dalam tim lintas organisasi.
+        </p>
+      </div>
+
+      <!-- Statistik Ringkas -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-10">
+        <div class="rounded-2xl bg-cream p-5 border border-slate-200/80 text-center">
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">5+ Tahun</div>
+          <div class="text-xs sm:text-sm text-slate-600 mt-1">Pengalaman Mengajar</div>
+        </div>
+        <div class="rounded-2xl bg-cream p-5 border border-slate-200/80 text-center">
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-amber-600">2 Peran</div>
+          <div class="text-xs sm:text-sm text-slate-600 mt-1">Guru &amp; Kreator Konten</div>
+        </div>
+        <div class="rounded-2xl bg-cream p-5 border border-slate-200/80 text-center">
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900">7+ Organisasi</div>
+          <div class="text-xs sm:text-sm text-slate-600 mt-1">Kepemimpinan &amp; Tim</div>
+        </div>
+        <div class="rounded-2xl bg-cream p-5 border border-slate-200/80 text-center">
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-amber-600">2 Bahasa</div>
+          <div class="text-xs sm:text-sm text-slate-600 mt-1">Indonesia &amp; Inggris</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pengalaman Utama dengan Filter -->
+  <section id="pengalaman" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Rekam Jejak</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">
+            Sorotan Pengalaman Utama
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-xl">
+            Pilih kategori di bawah ini untuk melihat fokus pengalaman saya di bidang pengajaran, pembuatan konten, maupun operasional &amp; usaha.
+          </p>
+        </div>
+
+        <!-- Tab Filter -->
+        <div class="inline-flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm self-start">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 text-white transition cursor-pointer">
+            Semua (8)
+          </button>
+          <button data-filter="teaching" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition cursor-pointer">
+            Bidang Pengajaran
+          </button>
+          <button data-filter="creator" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-900 transition cursor-pointer">
+            Content Creator &amp; Media
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Pengalaman -->
+      <div id="experience-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 1. Teacher ICM -->
+        <article data-category="teaching" class="exp-card rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-navy-200">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-navy-50 text-navy-900 flex items-center justify-center shrink-0">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-navy-700">Bidang Pengajaran</span>
+                <h3 class="font-display font-bold text-lg text-navy-900">Teacher — ICM</h3>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-amber-100 text-amber-800 px-3 py-1 text-xs font-bold">2025–Sekarang</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mengajar dan mendampingi pembelajaran bahasa Inggris dengan pendekatan yang komunikatif, interaktif, dan menyenangkan agar siswa percaya diri mempraktikkan kosakata sehari-hari.
+          </p>
+        </article>
+
+        <!-- 2. Kreator Konten Edukasi @flashenglish_icm -->
+        <article data-category="creator" class="exp-card rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-300">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <i data-lucide="clapperboard" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-amber-700">Content Creator</span>
+                <h3 class="font-display font-bold text-lg text-navy-900">Kreator Konten — @flashenglish_icm</h3>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-navy-900 text-amber-400 px-3 py-1 text-xs font-bold">Aktif</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Merancang dan membawakan video pembelajaran bahasa Inggris berdurasi pendek (seperti seri <em>"Learn The Day with us"</em>) dengan konsep dialog ekspresif, <em>subtitle</em> yang jelas, <em>hook</em> visual, dan ajakan interaksi audiens.
+          </p>
+        </article>
+
+        <!-- 3. Tim Media & Tim Media REMAS -->
+        <article data-category="creator" class="exp-card rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-300">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <i data-lucide="camera" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-amber-700">Media &amp; Publikasi</span>
+                <h3 class="font-display font-bold text-lg text-navy-900">Tim Media &amp; Tim Media REMAS</h3>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-xs font-bold">2024–2030</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Bertanggung jawab dalam pengelolaan media (2024–Sekarang) serta Tim Media REMAS (2025–2030), mencakup dokumentasi kegiatan, produksi publikasi visual, dan penyampaian informasi publik yang komunikatif.
+          </p>
+        </article>
+
+        <!-- 4. Guru Agama MI Thoriqotul Hidayah -->
+        <article data-category="teaching" class="exp-card rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-navy-200">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-navy-50 text-navy-900 flex items-center justify-center shrink-0">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-navy-700">Bidang Pengajaran</span>
+                <h3 class="font-display font-bold text-lg text-navy-900">Guru Agama — MI Thoriqotul Hidayah</h3>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-amber-100 text-amber-800 px-3 py-1 text-xs font-bold">2020–Sekarang</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mengampu pembelajaran keagamaan dan membina karakter serta pemahaman dasar siswa madrasah secara berkelanjutan sejak tahun 2020 hingga saat ini.
+          </p>
+        </article>
+
+        <!-- 5. Kampus Mengajar Angkatan 6 -->
+        <article data-category="teaching" class="exp-card rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-navy-200">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-navy-50 text-navy-900 flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-navy-700">Program Edukasi</span>
+                <h3 class="font-display font-bold text-lg text-navy-900">Kampus Mengajar Angkatan 6</h3>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-xs font-bold">2023</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Berkolaborasi bersama tim mahasiswa dan guru pamong dalam mendukung proses belajar-mengajar, penguatan literasi/numerasi, serta pelaksanaan program edukatif di sekolah penugasan.
+          </p>
+        </article>
+
+        <!-- 6. Host Live -->
+        <article data-category="creator" class="exp-card rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-300">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <i data-lucide="mic" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-amber-700">Komunikasi Publik</span>
+                <h3 class="font-display font-bold text-lg text-navy-900">Host Live</h3>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-xs font-bold">2022–2023</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Memandu sesi siaran langsung secara interaktif, menjaga alur pembicaraan tetap hidup, dan membangun keterlibatan audiens secara <em>real-time</em>.
+          </p>
+        </article>
+
+        <!-- 7. Admin SD Labuhan -->
+        <article data-category="teaching" class="exp-card rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-navy-200">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-navy-50 text-navy-900 flex items-center justify-center shrink-0">
+                <i data-lucide="file-check-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-navy-700">Administrasi Sekolah</span>
+                <h3 class="font-display font-bold text-lg text-navy-900">Admin — SD Labuhan</h3>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-xs font-bold">2023–2024</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Menjaga ketertiban administrasi sekolah, pengelolaan dokumen data, dan kelancaran operasional harian sehingga koordinasi kegiatan belajar berjalan optimal.
+          </p>
+        </article>
+
+        <!-- 8. Wirausaha Skincare & Camilan -->
+        <article data-category="creator" class="exp-card rounded-3xl bg-white p-6 sm:p-7 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-300">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-semibold text-amber-700">Kewirausahaan</span>
+                <h3 class="font-display font-bold text-lg text-navy-900">Usaha Skincare &amp; Camilan</h3>
+              </div>
+            </div>
+            <span class="shrink-0 rounded-full bg-slate-100 text-slate-700 px-3 py-1 text-xs font-bold">Mandiri</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mengelola pembuatan dan pengembangan produk mandiri sekaligus merancang promosi digital dan pemasaran langsung kepada pelanggan.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase Karya & Konten Unggulan -->
+  <section id="karya" class="py-16 sm:py-24 bg-navy-950 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Portofolio &amp; Showcase</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
+            Karya &amp; Konten Unggulan
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 mt-2 max-w-2xl">
+            Contoh pendekatan pembelajaran kreatif yang saya terapkan dalam video edukasi dan aktivitas media.
+          </p>
+        </div>
+
+        <a href="https://www.instagram.com/flashenglish_icm/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-2xl bg-amber-500 px-5 py-3 text-sm font-bold text-navy-950 hover:bg-amber-400 transition self-start shadow-lg">
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>Lihat Semua di @flashenglish_icm</span>
+        </a>
+      </div>
+
+      <!-- Kartu Showcase Utama + Kartu Tambahan -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Kartu Utama: Learn The Day with us -->
+        <div class="lg:col-span-7 rounded-3xl bg-navy-900 border border-navy-700/80 p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 px-3.5 py-1 text-xs font-semibold">
+                <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                Video Edukasi Unggulan
+              </span>
+              <span class="text-xs text-slate-400 font-medium">Instagram Reels &bull; @flashenglish_icm</span>
+            </div>
+
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+              "Learn The Day with us" — Belajar Frasa Bahasa Inggris Sehari-hari
+            </h3>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mt-3">
+              Konten video pendek edukatif yang mengajak siswa mempraktikkan ekspresi bahasa Inggris yang natural dengan gestur ekspresif, suasana akrab, <em>hook</em> pembuka visual, serta teks sorotan berwarna di layar agar kosakata langsung menempel di ingatan penonton.
+            </p>
+
+            <!-- Sorotan Kosakata yang Diajarkan -->
+            <div class="mt-6">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Contoh Frasa yang Dibawakan:</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-xl bg-navy-800 border border-navy-700 px-3 py-1.5 text-xs font-medium text-amber-300">"I'm bad"</span>
+                <span class="rounded-xl bg-navy-800 border border-navy-700 px-3 py-1.5 text-xs font-medium text-amber-300">"I'm tired"</span>
+                <span class="rounded-xl bg-navy-800 border border-navy-700 px-3 py-1.5 text-xs font-medium text-amber-300">"I'm starving"</span>
+                <span class="rounded-xl bg-navy-800 border border-navy-700 px-3 py-1.5 text-xs font-medium text-amber-300">"It's easy"</span>
+                <span class="rounded-xl bg-navy-800 border border-navy-700 px-3 py-1.5 text-xs font-medium text-amber-300">"It's piece of cake"</span>
+                <span class="rounded-xl bg-navy-800 border border-navy-700 px-3 py-1.5 text-xs font-medium text-amber-300">"Hang on!"</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-navy-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-xs text-slate-400">
+              Struktur Konten: <span class="text-slate-200 font-medium">Hook &rarr; Praktik Ekspresif &rarr; CTA &rarr; Outro</span>
+            </div>
+            <a href="https://www.instagram.com/flashenglish_icm/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white text-navy-950 px-4 py-2.5 text-xs sm:text-sm font-bold hover:bg-amber-300 transition">
+              <span>Buka Akun @flashenglish_icm</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Slot Karya Tambahan yang Mudah Diedit -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- Slot 2 -->
+          <div class="flex-1 rounded-3xl bg-navy-900/70 border border-navy-800 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="rounded-lg bg-navy-800 text-amber-400 px-2.5 py-1 text-xs font-semibold">Dokumentasi Media</span>
+                <i data-lucide="folder-open" class="w-4 h-4 text-slate-400"></i>
+              </div>
+              <h4 class="font-display font-bold text-lg text-white">Publikasi &amp; Tim Media REMAS</h4>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                Pengelolaan konten informasi kegiatan, dokumentasi acara keagamaan/kepemudaan, serta penyusunan pesan visual yang rapi bagi audiens masyarakat.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-navy-800/80 text-xs text-amber-400/90 font-medium">
+              *Siap dilampirkan tautan Google Drive / dokumentasi sesuai kebutuhan
+            </div>
+          </div>
+
+          <!-- Slot 3 -->
+          <div class="flex-1 rounded-3xl bg-navy-900/70 border border-navy-800 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="rounded-lg bg-navy-800 text-amber-400 px-2.5 py-1 text-xs font-semibold">Perangkat &amp; Kegiatan Kelas</span>
+                <i data-lucide="book-marked" class="w-4 h-4 text-slate-400"></i>
+              </div>
+              <h4 class="font-display font-bold text-lg text-white">Pembelajaran Kelas &amp; Kampus Mengajar</h4>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                Penyusunan aktivitas belajar interaktif di ICM, pembelajaran agama di MI Thoriqotul Hidayah, serta program literasi dan numerasi Kampus Mengajar Angkatan 6.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-navy-800/80 text-xs text-amber-400/90 font-medium">
+              *Tersedia portofolio modul ajar &amp; foto kegiatan kelas saat wawancara
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Riwayat Organisasi & Kepemimpinan -->
+  <section id="organisasi" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Kepemimpinan &amp; Kolaborasi</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">
+          Riwayat Organisasi
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">
+          Aktif mengemban amanah kepemimpinan, kesekretariatan, kebendaharaan, hingga tim media sejak bangku sekolah hingga perguruan tinggi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Item Organisasi -->
+        <div class="rounded-2xl bg-white p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block rounded-lg bg-amber-100 text-amber-800 px-2.5 py-1 text-xs font-bold mb-2.5">2025–2030</span>
+            <h3 class="font-display font-bold text-navy-900 text-base">REMAS</h3>
+            <p class="text-sm text-slate-600 mt-1">Tim Media</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block rounded-lg bg-navy-50 text-navy-800 px-2.5 py-1 text-xs font-bold mb-2.5">2023–2025</span>
+            <h3 class="font-display font-bold text-navy-900 text-base">BEM Universitas</h3>
+            <p class="text-sm text-slate-600 mt-1">Bendahara (2024–2025) &amp; Anggota Kemenag (2023–2024)</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block rounded-lg bg-navy-50 text-navy-800 px-2.5 py-1 text-xs font-bold mb-2.5">2024–2025</span>
+            <h3 class="font-display font-bold text-navy-900 text-base">PMII Komisariat</h3>
+            <p class="text-sm text-slate-600 mt-1">Bendahara</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block rounded-lg bg-slate-100 text-slate-700 px-2.5 py-1 text-xs font-bold mb-2.5">2022–2024</span>
+            <h3 class="font-display font-bold text-navy-900 text-base">PMII Rayon</h3>
+            <p class="text-sm text-slate-600 mt-1">Sekretaris</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block rounded-lg bg-slate-100 text-slate-700 px-2.5 py-1 text-xs font-bold mb-2.5">2022–2024</span>
+            <h3 class="font-display font-bold text-navy-900 text-base">UKM PSM</h3>
+            <p class="text-sm text-slate-600 mt-1">Ketua</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="inline-block rounded-lg bg-slate-100 text-slate-700 px-2.5 py-1 text-xs font-bold mb-2.5">2022–2024</span>
+            <h3 class="font-display font-bold text-navy-900 text-base">EDSA (English Dept. Student Assoc.)</h3>
+            <p class="text-sm text-slate-600 mt-1">Anggota PSDM (2023–2024) &amp; Anggota Minat Bakat (2022–2023)</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+          <div>
+            <span class="inline-block rounded-lg bg-slate-100 text-slate-700 px-2.5 py-1 text-xs font-bold mb-2.5">2014–2015</span>
+            <h3 class="font-display font-bold text-navy-900 text-base">OPPMA</h3>
+            <p class="text-sm text-slate-600 mt-1">Ketua Sie</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pendidikan & Keahlian -->
+  <section id="pendidikan" class="py-16 sm:py-24 bg-white border-t border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <!-- Kolom Pendidikan -->
+        <div class="lg:col-span-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Latar Belakang Akademik</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1 mb-8">
+            Riwayat Pendidikan
+          </h2>
+
+          <div class="relative border-l-2 border-navy-100 ml-3 space-y-7">
+            <div class="relative pl-7">
+              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-white"></span>
+              <span class="text-xs font-bold text-amber-600">2021–2025</span>
+              <h3 class="font-display font-bold text-navy-900 text-base sm:text-lg mt-0.5">Universitas Billfath Lamongan</h3>
+              <p class="text-sm text-slate-500">Pendidikan Tinggi</p>
+            </div>
+
+            <div class="relative pl-7">
+              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy-900 ring-4 ring-white"></span>
+              <span class="text-xs font-bold text-slate-500">2015–2018</span>
+              <h3 class="font-display font-bold text-navy-900 text-base sm:text-lg mt-0.5">MA Mamba'us Sholihin Gresik</h3>
+              <p class="text-sm text-slate-500">Madrasah Aliyah</p>
+            </div>
+
+            <div class="relative pl-7">
+              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy-900 ring-4 ring-white"></span>
+              <span class="text-xs font-bold text-slate-500">2012–2015</span>
+              <h3 class="font-display font-bold text-navy-900 text-base sm:text-lg mt-0.5">SMP Plus Modern Al-Fatimah Bojonegoro</h3>
+              <p class="text-sm text-slate-500">Sekolah Menengah Pertama</p>
+            </div>
+
+            <div class="relative pl-7">
+              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy-900 ring-4 ring-white"></span>
+              <span class="text-xs font-bold text-slate-500">2006–2012</span>
+              <h3 class="font-display font-bold text-navy-900 text-base sm:text-lg mt-0.5">MI Thoriqotul Hidayah</h3>
+              <p class="text-sm text-slate-500">Madrasah Ibtidaiyah</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Keahlian & Bahasa -->
+        <div class="lg:col-span-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Kompetensi Utama</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1 mb-8">
+            Keahlian &amp; Bahasa
+          </h2>
+
+          <div class="rounded-3xl bg-cream p-6 sm:p-8 border border-slate-200/80 space-y-6">
+            <!-- Keahlian Personal & Profesional -->
+            <div class="space-y-4">
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-navy-900">Keahlian Utama</h3>
+
+              <div>
+                <div class="flex justify-between text-sm font-semibold text-navy-900 mb-1.5">
+                  <span>Komunikasi &amp; Penyampaian Depan Kamera</span>
+                  <span class="text-amber-600">9/10</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-navy-900 rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-semibold text-navy-900 mb-1.5">
+                  <span>Kerja Sama Tim</span>
+                  <span class="text-amber-600">9/10</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-navy-900 rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-semibold text-navy-900 mb-1.5">
+                  <span>Pekerja Keras &amp; Dedikasi</span>
+                  <span class="text-amber-600">9/10</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-navy-900 rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-semibold text-navy-900 mb-1.5">
+                  <span>Cekatan &amp; Adaptif</span>
+                  <span class="text-amber-600">8/10</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-navy-900 rounded-full" style="width: 80%"></div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="border-slate-200" />
+
+            <!-- Kemampuan Bahasa -->
+            <div class="space-y-4">
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-navy-900">Kemampuan Bahasa</h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-white p-4 border border-slate-200/80">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-semibold text-sm text-navy-900">Bahasa Indonesia</span>
+                    <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">9/10</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-amber-500 rounded-full" style="width: 90%"></div>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white p-4 border border-slate-200/80">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-semibold text-sm text-navy-900">Bahasa Inggris</span>
+                    <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">8/10</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-amber-500 rounded-full" style="width: 80%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak & Footer -->
+  <footer id="kontak" class="bg-navy-950 text-white pt-16 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="rounded-3xl bg-gradient-to-br from-navy-900 to-navy-800 border border-navy-700 p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-2xl">
+        <span class="inline-block rounded-full bg-amber-500/20 text-amber-300 px-4 py-1 text-xs font-bold uppercase tracking-wider mb-4">
+          Mari Terhubung &amp; Berkolaborasi
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-white">
+          Tertarik Bekerja Sama?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mt-3 leading-relaxed">
+          Terbuka untuk peluang mengajar, kolaborasi pembuatan konten edukasi, <em>live hosting</em>, maupun pengelolaan media. Silakan hubungi saya langsung melalui kontak di bawah ini.
+        </p>
+
+        <!-- Tombol Aksi Utama -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-8">
+          <a href="https://wa.me/6285706359275?text=Halo%20Kak%20Bahiatunuha,%20saya%20ingin%20berdiskusi%20mengenai%20peluang%20kerja%20sama." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-amber-500 px-6 py-3.5 text-sm sm:text-base font-bold text-navy-950 hover:bg-amber-400 transition shadow-lg">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>WhatsApp: 085706359275</span>
+          </a>
+
+          <a href="https://www.instagram.com/flashenglish_icm/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-navy-950 border border-navy-600 px-6 py-3.5 text-sm sm:text-base font-semibold text-white hover:border-amber-400 transition">
+            <i data-lucide="instagram" class="w-5 h-5 text-amber-400"></i>
+            <span>@flashenglish_icm</span>
+          </a>
+        </div>
+
+        <!-- Tombol Salin Cepat Email & Nomor HP -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-6 pt-6 border-t border-navy-700/80">
+          <button onclick="copyText('bahiatunuhaalmaslum@gmail.com', 'Email berhasil disalin!')" class="inline-flex items-center gap-2 rounded-xl bg-navy-950/70 hover:bg-navy-950 border border-navy-700 px-4 py-2 text-xs sm:text-sm text-slate-200 transition cursor-pointer">
+            <i data-lucide="mail" class="w-4 h-4 text-amber-400"></i>
+            <span>Salin Email: bahiatunuhaalmaslum@gmail.com</span>
+          </button>
+
+          <button onclick="copyText('085706359275', 'Nomor WhatsApp berhasil disalin!')" class="inline-flex items-center gap-2 rounded-xl bg-navy-950/70 hover:bg-navy-950 border border-navy-700 px-4 py-2 text-xs sm:text-sm text-slate-200 transition cursor-pointer">
+            <i data-lucide="phone" class="w-4 h-4 text-amber-400"></i>
+            <span>Salin Nomor: 085706359275</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-navy-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="year"></span> Bahiatunuha Al Maslum. Lamongan, Jawa Timur.</p>
+        <p>Pendidik (Guru) &bull; Content Creator Edukasi &bull; Tim Media</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Interaktif -->
+  <script>
+    // Inisialisasi ikon Lucide
+    lucide.createIcons();
+
+    // Tahun otomatis pada footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Toggle Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Filter Kartu Pengalaman
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const expCards = document.querySelectorAll('.exp-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Perbarui tampilan tombol aktif
+        filterBtns.forEach((b) => {
+          b.classList.remove('bg-navy-900', 'text-white');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('bg-navy-900', 'text-white');
+        btn.classList.remove('text-slate-600');
+
+        const filterValue = btn.getAttribute('data-filter');
+
+        expCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filterValue === 'all' || category === filterValue) {
+            card.classList.remove('hidden-card');
+          } else {
+            card.classList.add('hidden-card');
+          }
+        });
+      });
+    });
+
+    // Fungsi Salin Teks ke Clipboard dengan Toast Notification
+    let toastTimeout;
+    function copyText(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('Gagal menyalin teks.');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    // Animasi Reveal saat Scroll
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+  </script>
 </body>
 </html>
+```
